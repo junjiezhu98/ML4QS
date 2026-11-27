@@ -94,7 +94,6 @@ Spatial sensitivity is evaluated by flipping individual spins and measuring the 
 
 For a configuration $x$, the sensitivity of spin $i$ is defined as:
 
-
 $$
 S_i(x)=
 \left|
@@ -103,7 +102,6 @@ P(y=0\mid x^{(i)})
 P(y=0\mid x)
 \right|
 $$
-
 
 where $x^{(i)}$ denotes the configuration obtained by flipping spin $i$.
 
