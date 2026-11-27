@@ -1,0 +1,4 @@
+seed,accuracy,balanced_accuracy,checkpoint
+42,0.7366666666666667,0.73,results/tfim_cnn_seed_42.pth
+123,0.74,0.72,results/tfim_cnn_seed_123.pth
+2026,0.7483333333333333,0.7262500000000001,results/tfim_cnn_seed_2026.pth
