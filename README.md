@@ -24,19 +24,19 @@ This study explores three questions:
 
 We consider the one-dimensional transverse-field Ising model:
 
-\[
-H=-J\sum_{i=1}^{L-1}Z_iZ_{i+1}
--h\sum_{i=1}^{L}X_i
-\]
+
+$$H=-J\sum_{i=1}^{L-1}Z_iZ_{i+1}
+-h\sum_{i=1}^{L}X_i$$
+
 
 where:
 
-- \(J\) is the nearest-neighbor interaction strength.
-- \(h\) is the transverse magnetic field.
-- \(X_i\) and \(Z_i\) are Pauli operators acting on site \(i\).
-- \(L\) is the number of spins.
+- $J$ is the nearest-neighbor interaction strength.
+- $h$ is the transverse magnetic field.
+- $X_i$ and $Z_i$ are Pauli operators acting on site $i$.
+- $L$ is the number of spins.
 
-In the thermodynamic limit, the model has a quantum critical point at \(h/J=1\).
+In the thermodynamic limit, the model has a quantum critical point at $h/J=1$.
 
 For this finite-size study, ground states are computed using exact diagonalization. Spin configurations are then sampled from their Born probability distributions in the computational (Z) basis.
 
@@ -51,13 +51,13 @@ The crossover region is excluded from the binary classification dataset.
 
 ### 1. Dataset Generation
 
-- System size: \(L=8\)
+- System size: $L=8$
 - Total configurations: 2,400
 - Magnetic-field values: 12
 - Samples per field: 200
 - Balanced binary classification dataset
 
-The input consists of spin configurations with values \(s_i\in\{-1,+1\}\).
+The input consists of spin configurations with values $s_i\in\{-1,+1\}$.
 
 ### 2. CNN Classification
 
@@ -78,7 +78,7 @@ To investigate generalization to unseen physical parameters, the dataset is divi
 
 The field-level split is:
 
-| Split | Magnetic-field values \(h/J\) |
+| Split | Magnetic-field values $h/J$ |
 |---|---|
 | Training | 0.2, 0.3, 0.4, 0.5, 1.72, 1.86, 2.0 |
 | Validation | 0.6, 1.58 |
@@ -92,18 +92,18 @@ Three random seeds are used to examine the robustness of the results.
 
 Spatial sensitivity is evaluated by flipping individual spins and measuring the resulting change in the model's predicted probability of the ordered class.
 
-For a configuration \(x\), the sensitivity of spin \(i\) is defined as:
+For a configuration $x$, the sensitivity of spin $i$ is defined as:
 
-\[
-S_i(x)=
+
+$$S_i(x)=
 \left|
 P(y=0\mid x^{(i)})
 -
 P(y=0\mid x)
-\right|
-\]
+\right|$$
 
-where \(x^{(i)}\) denotes the configuration obtained by flipping spin \(i\).
+
+where \(x^{(i)}\) denotes the configuration obtained by flipping spin $i$.
 
 Sensitivity values are averaged over test samples.
 
@@ -137,7 +137,7 @@ The random-split and field-level OOD experiments use different training-set size
 
 The following table summarizes edge and bulk sensitivity across three random seeds.
 
-| \(h/J\) | Edge sensitivity | Bulk sensitivity | Bulk/Edge ratio |
+| $h/J$ | Edge sensitivity | Bulk sensitivity | Bulk/Edge ratio |
 |---|---:|---:|---:|
 | 0.70 | 0.20765 | 0.46453 | 2.238 |
 | 1.30 | 0.15559 | 0.24523 | 1.578 |
@@ -145,13 +145,13 @@ The following table summarizes edge and bulk sensitivity across three random see
 
 The models exhibit higher sensitivity to bulk spins than to edge spins across the evaluated OOD fields.
 
-The bulk-to-edge sensitivity ratio also decreases as the evaluated field moves from \(h/J=0.70\) to \(h/J=1.44\).
+The bulk-to-edge sensitivity ratio also decreases as the evaluated field moves from $h/J=0.70$ to $h/J=1.44$.
 
 These observations suggest a non-uniform spatial response in the learned models. However, the pattern may also be influenced by convolutional padding, finite-size effects, and the statistics of the input configurations.
 
 ### Explanation Consistency Across Random Seeds
 
-| \(h/J\) | Mean Pearson correlation | Mean cosine similarity |
+| $h/J$ | Mean Pearson correlation | Mean cosine similarity |
 |---|---:|---:|
 | 0.70 | 0.9931 | 0.9994 |
 | 1.30 | 0.9935 | 0.9996 |
@@ -177,7 +177,7 @@ Together, these results motivate further investigation into the relationship bet
 
 This is a preliminary computational study with several limitations:
 
-- The system size is limited to \(L=8\).
+- The system size is limited to $L=8$.
 - Only three random seeds are used.
 - The binary classification task excludes the crossover region.
 - Spin-flip sensitivity measures model response to input perturbations; it is not equivalent to causal physical importance.
